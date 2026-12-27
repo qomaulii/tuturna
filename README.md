@@ -29,13 +29,14 @@ Ekstrak ZIP baru, salin semua isi folder `tuturna` yang baru ke folder `tuturna`
 
 | Mau mengubah | Buka |
 |---|---|
-| Logo dan ikon tab browser | timpa `src/assets/logo.svg` |
+| Logo | timpa `src/assets/logo.svg` |
+| Ikon tab browser | timpa `public/favicon.svg` |
 | Maskot | `src/assets/maskot-*.webp` (yang `-diam` untuk user yang mematikan animasi) |
 | Topik dan kategori | `src/data/topik.ts` |
 | Durasi, ucapan hangat, checklist, pesan izin mikrofon | `src/data/isi.ts` |
 | Halaman Tentang | `src/layar/Tentang.tsx` |
 | Ajakan di layar pertama | `src/layar/Pilih.tsx` |
-| Hiasan latar | `src/components/Hiasan.tsx` |
+| Gelombang header | `src/components/Hiasan.tsx` |
 | Warna dan font | bagian `:root` di `src/style.css` |
 
 ## Isi folder

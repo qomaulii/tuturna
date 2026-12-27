@@ -2,13 +2,25 @@ import { Judul } from '../components/Judul'
 import { Maskot } from '../components/Maskot'
 
 const LANGKAH = [
-  { judul: 'Kocok kartu', isi: 'Pilih kategori dan waktu latihan, lalu dapatkan satu topik.' },
-  { judul: 'Siap-siap', isi: 'Pikirkan apa yang mau kamu sampaikan sebelum waktunya habis.' },
-  { judul: 'Ngomong', isi: 'Bicara sampai waktu selesai. Boleh sambil direkam.' },
-  { judul: 'Dengar ulang', isi: 'Putar rekamanmu dan cek sendiri apa yang bisa lebih baik.' },
+  {
+    judul: 'Kocok kartu',
+    isi: 'Pilih kategori yang kamu suka dan tentukan waktu latihannya, lalu kocok kartu untuk mendapat satu topik.',
+  },
+  {
+    judul: 'Siap-siap',
+    isi: 'Pakai waktu persiapan untuk memikirkan apa yang mau kamu sampaikan. Kamu juga bisa mencatat poin utamanya.',
+  },
+  {
+    judul: 'Ngomong',
+    isi: 'Bicaralah tentang topik itu sampai waktunya habis. Kalau mau, suaramu bisa direkam sambil kamu bicara.',
+  },
+  {
+    judul: 'Dengar ulang',
+    isi: 'Putar lagi rekamanmu, lalu jawab tiga pertanyaan singkat untuk tahu apa yang bisa diperbaiki di latihan berikutnya.',
+  },
 ]
 
-export function Tentang({ onMulai }: { onMulai: () => void }) {
+export function Tentang() {
   return (
     <main className="dua-kolom">
       <section className="kolom-maskot">
@@ -17,7 +29,8 @@ export function Tentang({ onMulai }: { onMulai: () => void }) {
       </section>
       <section className="kolom-isi sempit">
         <p className="pembuka">
-          Tempat latihan bicara yang santai. TUTURNA menyediakan topik, timer, dan perekam suara. Kamu tinggal ngomong.
+          TUTURNA adalah tempat latihan bicara yang santai, supaya kamu makin terbiasa menyampaikan isi pikiranmu
+          dengan jelas. Di sini sudah ada topik, timer, dan perekam suara yang bisa langsung kamu pakai.
         </p>
         <ol className="langkah">
           {LANGKAH.map((l) => (
@@ -29,12 +42,10 @@ export function Tentang({ onMulai }: { onMulai: () => void }) {
         </ol>
         <div className="catatan">
           <p className="nama-kategori">Suaramu tetap punyamu</p>
-          <p>Rekaman hanya ada di browsermu, tidak dikirim ke server, dan hilang saat kamu pindah layar. Tidak perlu login juga.</p>
-        </div>
-        <div className="baris kanan">
-          <button type="button" className="tombol" onClick={onMulai}>
-            Mulai latihan
-          </button>
+          <p>
+            Rekamanmu hanya tersimpan sementara di browser dan tidak pernah dikirim ke server mana pun. Begitu kamu
+            pindah layar, rekamannya terhapus, jadi unduh dulu kalau kamu mau menyimpannya.
+          </p>
         </div>
       </section>
     </main>

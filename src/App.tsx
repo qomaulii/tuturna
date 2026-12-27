@@ -134,56 +134,60 @@ export default function App() {
 
   return (
     <div className={diPanggung ? 'halaman panggung' : 'halaman'}>
-      <Hiasan />
       <header>
         <Logo onKlik={() => pindahMundur('pilih')} />
-        {layar !== 'pilih' && (
-          <button type="button" className="kembali" onClick={() => pindahMundur(SEBELUMNYA[layar])}>
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-              <path d="M13 4L6 11L13 18" />
-            </svg>
-            <span>Kembali</span>
-          </button>
-        )}
         {tampilDurasi && (
           <p className="durasi" aria-label={`${durasi.siap} menit siap-siap, ${durasi.bicara} menit ngomong`}>
             {durasi.siap}-{durasi.bicara}
           </p>
         )}
         {layar === 'pilih' && (
-          <button type="button" className="tautan" onClick={() => setLayar('tentang')}>
-            Tentang
-          </button>
+          <nav>
+            <button type="button" className="tautan" onClick={() => setLayar('tentang')}>
+              Tentang
+            </button>
+          </nav>
         )}
       </header>
-      {layar === 'tentang' && <Tentang onMulai={() => pindahMundur('pilih')} />}
-      {layar === 'pilih' && (
-        <Pilih kategori={kategori} durasi={durasi} onKategori={setKategori} onDurasi={setDurasi} onKocok={kocok} />
-      )}
-      {topik && layar === 'kartu' && (
-        <Kartu topik={topik} terbuka={terbuka} onTerbuka={setTerbuka} onGanti={kocok} onMulai={mulaiSiap} />
-      )}
-      {tanyaIzin && <IzinRekam onCoba={cobaIzin} onPilih={jawabIzin} onBatal={() => setTanyaIzin(false)} />}
-      {topik && layar === 'siap' && (
-        <Siap
-          topik={topik}
-          menit={durasi.siap}
-          poin={poin}
-          fokus={fokus}
-          rekam={mauRekam}
-          onPoin={setPoin}
-          onRekam={setMauRekam}
-          onCobaIzin={cobaIzin}
-          onSiap={siapBicara}
-        />
-      )}
-      {layar === 'hitungan' && <Hitungan onSelesai={mulaiBicara} />}
-      {topik && layar === 'bicara' && (
-        <Bicara topik={topik} menit={durasi.bicara} poin={poin} status={statusRekam} onSelesai={selesaiBicara} />
-      )}
-      {topik && layar === 'selesai' && (
-        <Selesai topik={topik} rekaman={hasil} onUlang={ulangTopik} onGanti={gantiTopik} />
-      )}
+      <Hiasan />
+      <div className="isi">
+        {layar !== 'pilih' && (
+          <button type="button" className="kembali" onClick={() => pindahMundur(SEBELUMNYA[layar])}>
+            <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true">
+              <path d="M13 4L6 11L13 18" />
+            </svg>
+            Kembali
+          </button>
+        )}
+        {layar === 'tentang' && <Tentang />}
+        {layar === 'pilih' && (
+          <Pilih kategori={kategori} durasi={durasi} onKategori={setKategori} onDurasi={setDurasi} onKocok={kocok} />
+        )}
+        {topik && layar === 'kartu' && (
+          <Kartu topik={topik} terbuka={terbuka} onTerbuka={setTerbuka} onGanti={kocok} onMulai={mulaiSiap} />
+        )}
+        {tanyaIzin && <IzinRekam onCoba={cobaIzin} onPilih={jawabIzin} onBatal={() => setTanyaIzin(false)} />}
+        {topik && layar === 'siap' && (
+          <Siap
+            topik={topik}
+            menit={durasi.siap}
+            poin={poin}
+            fokus={fokus}
+            rekam={mauRekam}
+            onPoin={setPoin}
+            onRekam={setMauRekam}
+            onCobaIzin={cobaIzin}
+            onSiap={siapBicara}
+          />
+        )}
+        {layar === 'hitungan' && <Hitungan onSelesai={mulaiBicara} />}
+        {topik && layar === 'bicara' && (
+          <Bicara topik={topik} menit={durasi.bicara} poin={poin} status={statusRekam} onSelesai={selesaiBicara} />
+        )}
+        {topik && layar === 'selesai' && (
+          <Selesai topik={topik} rekaman={hasil} onUlang={ulangTopik} onGanti={gantiTopik} />
+        )}
+      </div>
     </div>
   )
 }

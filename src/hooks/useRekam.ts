@@ -6,6 +6,14 @@ export type Rekaman = { url: string; blob: Blob; detik: number }
 // Safari merekam mp4, Chrome dan Firefox merekam webm.
 const FORMAT = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm']
 
+// Peredam bising dan gema bawaan browser dibuat untuk telepon. Di rekaman, keduanya sering
+// menganggap suara pelan sebagai bising lalu memotongnya, jadi hasilnya putus-putus.
+const SUARA: MediaTrackConstraints = {
+  echoCancellation: false,
+  noiseSuppression: false,
+  autoGainControl: true, // Suara pelan tetap dikeraskan.
+}
+
 /** Rekaman hanya disimpan di memori browser dan tidak pernah dikirim ke server. */
 export function useRekam() {
   const [hasil, setHasil] = useState<Rekaman | null>(null)
@@ -35,7 +43,7 @@ export function useRekam() {
     buang()
     if (!navigator.mediaDevices || !('MediaRecorder' in window)) return 'tidak-didukung'
     try {
-      aliran.current = await navigator.mediaDevices.getUserMedia({ audio: true })
+      aliran.current = await navigator.mediaDevices.getUserMedia({ audio: SUARA })
       return 'ok'
     } catch (e) {
       return e instanceof DOMException && e.name === 'NotAllowedError' ? 'ditolak' : 'tidak-ada'
@@ -52,7 +60,7 @@ export function useRekam() {
   const mulai = useCallback(() => {
     if (!aliran.current) return
     const mimeType = FORMAT.find((f) => MediaRecorder.isTypeSupported(f))
-    const alat = new MediaRecorder(aliran.current, mimeType ? { mimeType } : undefined)
+    const alat = new MediaRecorder(aliran.current, { mimeType, audioBitsPerSecond: 128_000 })
     const potongan: Blob[] = []
     const awal = Date.now()
     alat.ondataavailable = (e) => potongan.push(e.data)

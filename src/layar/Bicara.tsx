@@ -3,6 +3,7 @@ import { Judul } from '../components/Judul'
 import { Maskot } from '../components/Maskot'
 import { Waktu } from '../components/Waktu'
 import type { Topik } from '../data/topik'
+import { useLayarNyala } from '../hooks/useLayarNyala'
 import { useTimer } from '../hooks/useTimer'
 import { bunyikan } from '../utils/suara'
 
@@ -22,6 +23,7 @@ export function Bicara({ topik, menit, poin, status, onSelesai }: Props) {
   const total = menit * 60
   const sisa = useTimer(total, bunyikan)
   const habis = sisa === 0
+  useLayarNyala()
 
   useEffect(() => {
     if (!habis) return

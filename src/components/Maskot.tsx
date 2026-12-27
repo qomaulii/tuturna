@@ -6,9 +6,9 @@ import senyum from '../assets/maskot-senyum.webp'
 import senyumDiam from '../assets/maskot-senyum-diam.webp'
 
 const GAMBAR = {
-  sapa: { gerak: sapa, diam: sapaDiam, lebar: 237, alt: 'Maskot TUTURNA melambaikan tangan' },
-  dengar: { gerak: dengar, diam: dengarDiam, lebar: 263, alt: 'Maskot TUTURNA mendengarkan' },
-  senyum: { gerak: senyum, diam: senyumDiam, lebar: 228, alt: 'Maskot TUTURNA tertawa senang' },
+  sapa: { gerak: sapa, diam: sapaDiam, lebar: 225, alt: 'Maskot TUTURNA melambaikan tangan' },
+  dengar: { gerak: dengar, diam: dengarDiam, lebar: 251, alt: 'Maskot TUTURNA mendengarkan' },
+  senyum: { gerak: senyum, diam: senyumDiam, lebar: 230, alt: 'Maskot TUTURNA tertawa senang' },
 }
 
 type Props = { ekspresi: keyof typeof GAMBAR; kata?: string }

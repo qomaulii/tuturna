@@ -6,20 +6,17 @@ const JUMLAH_BATANG = 36
 
 /** Baca keras pelannya suara untuk digambar sebagai gelombang. */
 async function bacaGelombang(blob: Blob): Promise<number[]> {
-  const konteks = new AudioContext()
-  try {
-    const data = (await konteks.decodeAudioData(await blob.arrayBuffer())).getChannelData(0)
-    const ukuran = Math.max(1, Math.floor(data.length / JUMLAH_BATANG))
-    const puncak = Array.from({ length: JUMLAH_BATANG }, (_, i) => {
-      let maks = 0
-      for (let j = i * ukuran; j < (i + 1) * ukuran; j += 16) maks = Math.max(maks, Math.abs(data[j] ?? 0))
-      return maks
-    })
-    const tertinggi = Math.max(...puncak, 0.01)
-    return puncak.map((p) => p / tertinggi)
-  } finally {
-    void konteks.close()
-  }
+  // Konteks offline hanya membaca data, tanpa memakai speaker, jadi tidak mengganggu pemutaran.
+  const konteks = new OfflineAudioContext(1, 1, 44_100)
+  const data = (await konteks.decodeAudioData(await blob.arrayBuffer())).getChannelData(0)
+  const ukuran = Math.max(1, Math.floor(data.length / JUMLAH_BATANG))
+  const puncak = Array.from({ length: JUMLAH_BATANG }, (_, i) => {
+    let maks = 0
+    for (let j = i * ukuran; j < (i + 1) * ukuran; j += 16) maks = Math.max(maks, Math.abs(data[j] ?? 0))
+    return maks
+  })
+  const tertinggi = Math.max(...puncak, 0.01)
+  return puncak.map((p) => p / tertinggi)
 }
 
 type Props = { rekaman: Rekaman; topik: string }
