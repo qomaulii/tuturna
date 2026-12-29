@@ -31,6 +31,7 @@ Ekstrak ZIP baru, salin semua isi folder `tuturna` yang baru ke folder `tuturna`
 |---|---|
 | Logo | timpa `src/assets/logo.svg` |
 | Ikon tab browser | timpa `public/favicon.svg` |
+| Ikon di layar utama HP | timpa `public/apple-touch-icon.png`, `public/icon-192.png`, dan `public/icon-512.png` |
 | Maskot | `src/assets/maskot-*.webp` (yang `-diam` untuk user yang mematikan animasi) |
 | Topik dan kategori | `src/data/topik.ts` |
 | Durasi, ucapan hangat, checklist, pesan izin mikrofon | `src/data/isi.ts` |

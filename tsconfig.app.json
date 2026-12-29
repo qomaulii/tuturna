@@ -22,5 +22,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  /* Periksa hanya file yang benar-benar dipakai, supaya file lama yang tertinggal tidak menggagalkan build. */
+  "files": ["src/main.tsx"]
 }
