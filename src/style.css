@@ -166,7 +166,10 @@ nav { margin-left: auto; display: flex; gap: 12px; }
 .fokus { padding: 14px 20px; border-radius: 20px; background: var(--lavender); }
 
 /* Tentang */
-.pembuka { font-size: 21px; line-height: 1.45; }
+.pembuka { display: flex; flex-direction: column; gap: 10px; font-size: 20px; line-height: 1.45; }
+.github { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; padding: 10px 0; color: var(--burgundy); font-weight: 700; text-decoration: none; }
+.github:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pembuka p:first-child { font: 600 1.2em/1.25 var(--judul); color: var(--burgundy); }
 .langkah { list-style: none; counter-reset: langkah; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
 .langkah li { counter-increment: langkah; position: relative; padding-left: 58px; }
 .langkah li::before { content: counter(langkah); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--burgundy); color: #fff; font: 600 22px/1 var(--judul); }
